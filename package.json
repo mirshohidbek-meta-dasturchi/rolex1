@@ -1,0 +1,16 @@
+{
+  "name": "rolex-luxury-ecommerce",
+  "version": "1.0.0",
+  "description": "ROLEX-inspired luxury watch e-commerce storefront with Vercel Serverless Functions and Telegram Bot integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "npx serve ."
+  },
+  "dependencies": {
+    "node-fetch": "^2.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

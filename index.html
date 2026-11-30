@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROLEX — Luxury Timepieces Collection</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23006039'/%3E%3Cpath d='M12 44L17 20L26 32L32 16L38 32L47 20L52 44H12Z' fill='%23D4AF37'/%3E%3Crect x='12' y='47' width='40' height='5' rx='2' fill='%23D4AF37'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loadingOverlay" class="loading-overlay" aria-hidden="true">
+    <div class="crown-loader">
+      <svg viewBox="0 0 64 64" width="52" height="52">
+        <path d="M10 45L16 18L26 32L32 14L38 32L48 18L54 45H10Z" fill="#D4AF37" />
+        <rect x="10" y="48" width="44" height="5" rx="2.5" fill="#D4AF37" />
+      </svg>
+      <span>ROLEX</span>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" data-nav="home">
+        <span class="brand-crown" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28">
+            <path d="M10 45L16 18L26 32L32 14L38 32L48 18L54 45H10Z" fill="currentColor" />
+            <rect x="10" y="48" width="44" height="5" rx="2.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">ROLEX</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link" data-i18n="nav.catalog">Katalog</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">Biz haqimizda</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Aloqa</a>
+        <button type="button" class="nav-action-btn" id="navFavoritesBtn">
+          <span data-i18n="nav.favorites">Sevimlilar</span>
+          <span class="badge" id="favoritesCount">0</span>
+        </button>
+        <button type="button" class="nav-action-btn primary-pill" id="navCartBtn">
+          <span data-i18n="nav.cart">Savatcha</span>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </nav>
+
+      <div class="nav-controls">
+        <select id="languageSelect" class="lang-select" aria-label="Language selector">
+          <option value="uz">UZ</option>
+          <option value="en">EN</option>
+          <option value="ru">RU</option>
+        </select>
+
+        <button type="button" id="themeToggleBtn" class="icon-btn" title="Theme Toggle" aria-label="Toggle dark or light mode">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <div id="authHeaderBox" class="auth-header-box">
+          <button type="button" id="openAuthBtn" class="btn-outline-gold btn-sm" data-i18n="auth.loginRegister">
+            Login / Register
+          </button>
+        </div>
+
+        <button type="button" id="mobileMenuBtn" class="hamburger-btn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero reveal">
+      <div class="hero-backdrop"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-kicker" data-i18n="hero.kicker">HAUTE HORLOGERIE SHOWCASE</span>
+          <h1 class="hero-title" data-i18n="hero.title">TIMELESS ELEGANCE. PERFECT PRECISION.</h1>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Discover the world of luxury watches. Experience timeless design, exceptional craftsmanship and elegance.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalog" class="btn-gold" id="heroExploreBtn" data-i18n="hero.explore">Explore Collection</a>
+            <a href="#about" class="btn-glass" id="heroDiscoverBtn" data-i18n="hero.discover">Discover More</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>40</strong>
+              <span data-i18n="hero.modelsLabel">Timepiece Models</span>
+            </div>
+            <div class="metric-item">
+              <strong>3</strong>
+              <span data-i18n="hero.languagesLabel">Languages</span>
+            </div>
+            <div class="metric-item">
+              <strong>24/7</strong>
+              <span data-i18n="hero.conciergeLabel">Order Concierge</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-watch-frame">
+            <img
+              src="assets/images/watch/soat1.png"
+              alt="ROLEX Luxury Timepiece Showcase"
+              class="hero-watch-img"
+              onerror="handleImageFallback(this)"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOG SECTION -->
+    <section id="catalog" class="section catalog-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="catalog.tag">CURATED GALLERY</span>
+          <h2 class="section-title" data-i18n="catalog.title">Soatlar Katalogi</h2>
+          <p class="section-desc" data-i18n="catalog.desc">
+            Explore all 40 timepiece entries across Submariner, Datejust, Daytona, GMT-Master II, Day-Date, and Oyster Perpetual inspired styles.
+          </p>
+        </div>
+
+        <!-- SEARCH & FILTER BAR -->
+        <div class="filter-toolbar glass-panel">
+          <div class="search-box">
+            <input
+              type="search"
+              id="searchInput"
+              class="form-input"
+              placeholder="Nomi yoki model bo'yicha qidirish..."
+              data-i18n-placeholder="catalog.searchPlaceholder"
+            />
+          </div>
+
+          <div class="filter-controls">
+            <select id="sortSelect" class="form-select" aria-label="Sort products">
+              <option value="default" data-i18n="filter.default">Saralash: Standart</option>
+              <option value="price-asc" data-i18n="filter.priceAsc">Eng arzon mahsulotlar</option>
+              <option value="price-desc" data-i18n="filter.priceDesc">Eng qimmat mahsulotlar</option>
+            </select>
+
+            <select id="tagFilterSelect" class="form-select" aria-label="Filter by badge">
+              <option value="all" data-i18n="filter.allBadges">Barcha belgilar</option>
+              <option value="new" data-i18n="filter.newOnly">Yangi mahsulotlar</option>
+              <option value="bestseller" data-i18n="filter.bestsellerOnly">Bestseller mahsulotlar</option>
+            </select>
+
+            <button type="button" id="favoritesFilterBtn" class="btn-outline-gold btn-sm">
+              ♥ <span data-i18n="filter.favoritesOnly">Sevimlilar</span>
+            </button>
+
+            <button type="button" id="resetFiltersBtn" class="btn-glass btn-sm" data-i18n="filter.reset">
+              Tozalash
+            </button>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="resultsCounter">40</span>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div id="productsGrid" class="products-grid"></div>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyCatalogState" class="empty-state glass-panel hidden">
+          <h3 data-i18n="catalog.notFoundTitle">Mahsulot topilmadi</h3>
+          <p data-i18n="catalog.notFoundDesc">Qidiruv so‘zini yoki filtr parametrlarini o‘zgartirib ko‘ring.</p>
+          <button type="button" id="emptyResetBtn" class="btn-gold" data-i18n="filter.reset">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT US SECTION -->
+    <section id="about" class="section about-section reveal">
+      <div class="container about-grid">
+        <div class="about-visual glass-panel">
+          <img
+            src="assets/images/watch/saot2.png"
+            alt="ROLEX Craftsmanship"
+            class="about-img"
+            onerror="handleImageFallback(this)"
+          />
+        </div>
+        <div class="about-content">
+          <span class="section-tag" data-i18n="about.tag">HERITAGE & DESIGN</span>
+          <h2 class="section-title" data-i18n="about.title">Biz haqimizda</h2>
+          <p data-i18n="about.p1">
+            Our showcase highlights refined timepiece aesthetics inspired by iconic horological silhouettes—balancing deep emerald tones, warm gold accents, and crisp architectural lines.
+          </p>
+          <p data-i18n="about.p2">
+            Every card in our 40-piece gallery is organized for effortless browsing, instant favorites management, live cart calculation, and direct order dispatch via Telegram.
+          </p>
+          <div class="about-highlights">
+            <div class="highlight-card glass-panel">
+              <strong data-i18n="about.h1Title">Refined Aesthetics</strong>
+              <span data-i18n="about.h1Desc">Emerald, obsidian, and gold visual harmony.</span>
+            </div>
+            <div class="highlight-card glass-panel">
+              <strong data-i18n="about.h2Title">Instant Order Flow</strong>
+              <span data-i18n="about.h2Desc">Server-verified totals sent straight to Telegram.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact-section reveal">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag" data-i18n="contact.tag">DIRECT CONCIERGE</span>
+          <h2 class="section-title" data-i18n="contact.title">Aloqa</h2>
+          <p class="section-desc" data-i18n="contact.desc">
+            Reach out for order inquiries, custom requests, or assistance. Messages are delivered securely through our backend endpoint.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info glass-panel">
+            <h3 data-i18n="contact.infoTitle">Bog‘lanish ma’lumotlari</h3>
+            <div class="info-row">
+              <span class="info-label" data-i18n="contact.phoneLabel">Telefon:</span>
+              <a href="tel:+998901234567">+998 90 123 45 67</a>
+            </div>
+            <div class="info-row">
+              <span class="info-label" data-i18n="contact.emailLabel">Email:</span>
+              <a href="mailto:concierge@rolex-showcase.example">concierge@rolex-showcase.example</a>
+            </div>
+            <div class="info-row">
+              <span class="info-label" data-i18n="contact.telegramLabel">Telegram:</span>
+              <a href="https://t.me" target="_blank" rel="noopener noreferrer">@RolexOrderConciergeBot</a>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form glass-panel" novalidate>
+            <div class="form-group">
+              <label for="contactName" data-i18n="form.name">Ism</label>
+              <input type="text" id="contactName" name="name" class="form-input" required />
+              <small class="error-msg" data-error-for="contactName"></small>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contactEmail" data-i18n="form.email">Email</label>
+                <input type="email" id="contactEmail" name="email" class="form-input" required />
+                <small class="error-msg" data-error-for="contactEmail"></small>
+              </div>
+              <div class="form-group">
+                <label for="contactPhone" data-i18n="form.phone">Telefon raqam</label>
+                <input type="tel" id="contactPhone" name="phone" class="form-input" placeholder="+998901234567" />
+                <small class="error-msg" data-error-for="contactPhone"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" data-i18n="form.message">Xabar</label>
+              <textarea id="contactMessage" name="message" rows="4" class="form-textarea" required></textarea>
+              <small class="error-msg" data-error-for="contactMessage"></small>
+            </div>
+
+            <button type="submit" id="contactSubmitBtn" class="btn-gold full-width" data-i18n="contact.sendBtn">
+              Xabar yuborish
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="brand-crown">
+            <svg viewBox="0 0 64 64" width="26" height="26">
+              <path d="M10 45L16 18L26 32L32 14L38 32L48 18L54 45H10Z" fill="currentColor" />
+              <rect x="10" y="48" width="44" height="5" rx="2.5" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">ROLEX</span>
+        </a>
+        <p data-i18n="footer.about">
+          Luxury timepiece showcase featuring 40 watch entries, multi-language interface, persistent cart, and Telegram order dispatch.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.navTitle">Navigatsiya</h4>
+        <ul>
+          <li><a href="#home" data-i18n="nav.home">Bosh sahifa</a></li>
+          <li><a href="#catalog" data-i18n="nav.catalog">Katalog</a></li>
+          <li><a href="#about" data-i18n="nav.about">Biz haqimizda</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Aloqa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.contactTitle">Aloqa</h4>
+        <ul>
+          <li>+998 97 839 07 06</li>
+          <li>concierge@rolex-showcase.example</li>
+          <li>Telegram Bot API</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.socialTitle">Ijtimoiy tarmoqlar</h4>
+        <div class="social-links">
+          <a href="https://t.me" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="yearSpan">2026</span> ROLEX Showcase. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+    </div>
+  </footer>
+
+  <!-- PRODUCT DETAILS MODAL -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
+    <div class="modal-card modal-lg glass-panel">
+      <button type="button" class="modal-close" data-close-modal="productModal" aria-label="Close modal">✕</button>
+      <div class="product-modal-grid" id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- SHOPPING CART & CHECKOUT MODAL -->
+  <div id="cartModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cartModalTitle">
+    <div class="modal-card modal-lg glass-panel">
+      <button type="button" class="modal-close" data-close-modal="cartModal" aria-label="Close modal">✕</button>
+      <h2 id="cartModalTitle" class="modal-title" data-i18n="cart.title">Savatcha</h2>
+
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <div id="cartEmptyState" class="empty-cart-box hidden">
+        <p data-i18n="cart.empty">Savatchangiz hozircha bo‘sh.</p>
+        <button type="button" class="btn-gold" id="cartGoCatalogBtn" data-i18n="cart.goCatalog">Katalogga o‘tish</button>
+      </div>
+
+      <div id="cartCheckoutSection" class="cart-checkout-section hidden">
+        <div class="cart-summary-bar">
+          <span data-i18n="cart.total">Jami summa:</span>
+          <strong id="cartTotalAmount">$0</strong>
+        </div>
+
+        <button type="button" id="toggleCheckoutFormBtn" class="btn-gold full-width" data-i18n="cart.checkoutBtn">
+          Buyurtma berish
+        </button>
+
+        <form id="checkoutForm" class="checkout-form hidden" novalidate>
+          <h3 data-i18n="checkout.heading">Buyurtma ma’lumotlari</h3>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="orderFullName" data-i18n="checkout.fullName">Mijozning ismi (Ism Familiya)</label>
+              <input type="text" id="orderFullName" name="fullName" class="form-input" required />
+              <small class="error-msg" data-error-for="orderFullName"></small>
+            </div>
+            <div class="form-group">
+              <label for="orderPhone" data-i18n="form.phone">Telefon raqam</label>
+              <input type="tel" id="orderPhone" name="phone" class="form-input" placeholder="+998901234567" required />
+              <small class="error-msg" data-error-for="orderPhone"></small>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="orderEmail" data-i18n="form.email">Email</label>
+              <input type="email" id="orderEmail" name="email" class="form-input" required />
+              <small class="error-msg" data-error-for="orderEmail"></small>
+            </div>
+            <div class="form-group">
+              <label for="orderAddress" data-i18n="checkout.address">Yetkazib berish manzili</label>
+              <input type="text" id="orderAddress" name="address" class="form-input" required />
+              <small class="error-msg" data-error-for="orderAddress"></small>
+            </div>
+          </div>
+
+          <button type="submit" id="confirmOrderBtn" class="btn-gold full-width" data-i18n="checkout.confirmBtn">
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (REGISTER / LOGIN) -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card glass-panel">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Close modal">✕</button>
+      <h2 id="authModalTitle" class="modal-title" data-i18n="auth.accountTitle">Hisob</h2>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" data-i18n="auth.loginTab">Login</button>
+        <button type="button" class="auth-tab" id="tabRegisterBtn" data-i18n="auth.registerTab">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginEmail" data-i18n="form.email">Email</label>
+          <input type="email" id="loginEmail" class="form-input" required />
+          <small class="error-msg" data-error-for="loginEmail"></small>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="form.password">Parol</label>
+          <input type="password" id="loginPassword" class="form-input" required />
+          <small class="error-msg" data-error-for="loginPassword"></small>
+        </div>
+        <button type="submit" class="btn-gold full-width" data-i18n="auth.loginSubmit">Kirish</button>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="auth-form hidden" novalidate>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regFirstName" data-i18n="form.firstName">Ism</label>
+            <input type="text" id="regFirstName" class="form-input" required />
+            <small class="error-msg" data-error-for="regFirstName"></small>
+          </div>
+          <div class="form-group">
+            <label for="regLastName" data-i18n="form.lastName">Familiya</label>
+            <input type="text" id="regLastName" class="form-input" required />
+            <small class="error-msg" data-error-for="regLastName"></small>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPhone" data-i18n="form.phone">Telefon raqam</label>
+            <input type="tel" id="regPhone" class="form-input" placeholder="+998901234567" required />
+            <small class="error-msg" data-error-for="regPhone"></small>
+          </div>
+          <div class="form-group">
+            <label for="regEmail" data-i18n="form.email">Email</label>
+            <input type="email" id="regEmail" class="form-input" required />
+            <small class="error-msg" data-error-for="regEmail"></small>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="regPassword" data-i18n="form.password">Parol</label>
+            <input type="password" id="regPassword" class="form-input" required />
+            <small class="error-msg" data-error-for="regPassword"></small>
+          </div>
+          <div class="form-group">
+            <label for="regConfirmPassword" data-i18n="form.confirmPassword">Parolni tasdiqlash</label>
+            <input type="password" id="regConfirmPassword" class="form-input" required />
+            <small class="error-msg" data-error-for="regConfirmPassword"></small>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-gold full-width" data-i18n="auth.registerSubmit">Ro‘yxatdan o‘tish</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
